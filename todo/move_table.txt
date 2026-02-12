@@ -1,0 +1,13 @@
+- Tắt crontab (backup db, backup db2, clean_users)
+- Bảo trì cms
+- Bảo trì nginx
+- db: mydumper -u root -p "YJgZ2op1cb7vjwAe" -h "127.0.0.1" -P 3307  -c -t 1000 -B dson -T user_material ; noti
+- db2: systemctl stop mysql && reboot
+- db: rename table user_material to user_material_20210619;
+- db: rsync -av ~/export-20210619-010317 -e "ssh -p 2012" root@db2:./
+- db2: myloader -u root -p "YJgZ2op1cb7vjwAe" -h "127.0.0.1" -P 3307 -d export-20210619-010317/ -t 1000 ; noti
+- db: sytemctl stop mysql && noti && reboot
+- Bỏ bảo trì nginx
+- Thông báo
+- Fix clean_users.sh
+- Bật crontab

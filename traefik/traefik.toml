@@ -1,0 +1,40 @@
+defaultEntryPoints = ["http", "https"]
+logLevel = "DEBUG"
+
+[entryPoints]
+
+    [entryPoints.dashboard]
+        address = ":8080"
+        [entryPoints.dashboard.auth]
+            [entryPoints.dashboard.auth.basic]
+                users = ["admin:{SHA}LI5iHprfYFcxBIBuAu619vM8/ok="] # admin / Traefik2019
+
+    [entryPoints.http]
+        address = ":80"
+        #[entryPoints.http.redirect]
+        #    entryPoint = "https"
+
+    [entryPoints.https]
+        address = ":443"
+        [entryPoints.https.tls]
+
+[api]
+    entrypoint = "dashboard"
+
+[acme]
+    email = "truong@k2tek.net"
+    storage = "acme.json"
+    entryPoint = "https"
+    onHostRule = true
+    [acme.httpChallenge]
+        entryPoint = "http"
+
+[retry]
+    attempts = 3
+    maxMem = 3
+
+#[docker] # Error: client is newer than server (client API version: 1.24, server API version: 1.19)
+#    endpoint = "unix:///var/run/docker.sock"
+#    domain = "localhost"
+#    watch = true
+#    exposedbydefault = false

@@ -1,0 +1,42 @@
+1) turn on MIP @ nginx
+2) stop all game servers
+3) docker stop php-nginx php-fpm
+4) disable crontabs
+
+1) backup tables: dson_main.user, dson.user
+2) stop mysql
+3) move folder /var/lib/mysql to /var/lib/mysql_20210524_21h
+4) start afresh mysql
+5) turn off slow log
+6) scp backup DB [20210524, 4h]
+7) myloader ...
+
+1) docker stop redis
+2) backup dump.rdb to 20210524_21h/dump.rdb
+3) scp backup redis [20210524, 4h]
+4) docker start redis
+
+1) restore backup from step 1 to dson_main.user_20210524_21h, dson.user_20210524_21h
+2) Copy new users to table dson_main.user:
+    drop table dson_main.user;
+    rename table dson_main.user_20210524_21h to dson_main.user;
+3) reset user data from [dson.user_20210524_21h] before coping:
+    update dson.user_20210524_21h set clan=0, clan_position=0, clan_name='', level=1, gold=100, number_friend=0 where id>7443457;
+    insert into user select * from dson.user_20210524_21h where id>7443457;
+    drop table dson.user_20210524_21h;
+
+1) move dson.user_mail to db2 (delete mails that 'receive=2' first)
+2) replay log nạp (bash bu.sh)
+
+1) set maintenance_in_progress=1
+2) update server_list
+3) docker start php-nginx php-fpm
+4) turn off MIP @ nginx
+4) start game servers
+6) TEST
+7) set maintenance_in_progress=0
+8) enable crontabs
+
+--
+OneQT:   last user id: 1330730 @ 04:00
+OneViet: last user id: 7443457 @ 04:00

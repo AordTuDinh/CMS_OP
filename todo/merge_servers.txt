@@ -1,0 +1,11 @@
+-- Edit file Const.java
+
+-- Update "server_id" from tables:
+-- + dson.user_event_details
+-- + dson.log_event_buy_pack
+
+update dson.user_event_details set server_id=36 where server_id in (37,38,39,40,41,42,43);
+update dson.log_event_buy_pack set server_id=36 where server_id in (37,38,39,40,41,42,43);
+
+update dson.user_event_details set server_id=44 where server_id in (45,46,47,48);
+update dson.log_event_buy_pack set server_id=44 where server_id in (45,46,47,48);

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/base.xml"/>
+
+    <property name="LOG_FILE_1" value="logs/all.log"/>
+    <property name="LOG_FILE_2" value="logs/scheduling.log"/>
+    <property name="PATTERN_1"
+              value="%date{yyyy-MM-dd HH:mm:ss} %-5level %-30logger{1} --- %message%n%wex"/>
+    <property name="PATTERN_2"
+              value="%date{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %-30logger{1} --- %replace(%message){'\n', '⏎'}%n"/>
+
+
+    <appender name="FILE_1" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <encoder>
+            <pattern>${PATTERN_1}</pattern>
+        </encoder>
+        <file>${LOG_FILE_1}</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_FILE_1}.%d{yyyy-MM-dd}</fileNamePattern>
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+    <appender name="FILE_2" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <encoder>
+            <pattern>${PATTERN_2}</pattern>
+        </encoder>
+        <file>${LOG_FILE_2}</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_FILE_2}.%d{yyyy-MM-dd}</fileNamePattern>
+            <maxHistory>4</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+
+    <logger name="net.k2" level="DEBUG" additivity="false">
+        <appender-ref ref="FILE_1"/>
+    </logger>
+
+    <logger name="net.k2.dataprocessing" level="DEBUG" additivity="false">
+        <appender-ref ref="FILE_2"/>
+    </logger>
+
+</configuration>

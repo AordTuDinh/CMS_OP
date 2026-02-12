@@ -1,0 +1,2 @@
+# crontab
+0 10 12 11 0 mysql -e "use dson_main; update config_api set v=2 where k='server_list_count'; update config_api as c1 join (select * from config_api where k='server_list_2') as c2 set c1.v=c2.v where c1.k='server_list';"

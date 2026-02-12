@@ -1,0 +1,15 @@
+one-api:
+    build: .
+    volumes:
+        - $PWD:/root/app
+        - $HOME/.m2:/root/.m2
+    extra_hosts:
+        - "local.db:127.0.0.1"
+    labels:
+        - "traefik.enable=true"
+        - "traefik.backend=one-api"
+        - "traefik.backend.healthcheck.path=/health"
+        - "traefik.backend.healthcheck.interval=1s"
+        - "traefik.frontend.rule=Host:localhost"
+        - "traefik.port=9030"
+    restart: always

@@ -1,0 +1,14 @@
+package net.k2.controller.bean;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import lombok.Data;
+
+@Data
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class Pay1Result {
+
+    private String status;
+    private int amount;
+    private String description;
+
+}

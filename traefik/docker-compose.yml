@@ -1,0 +1,12 @@
+traefik:
+    container_name: one-api-traefik
+    image: traefik:1.7.13-alpine
+    ports:
+        - "9030:80"
+        - "9039:8080"
+    volumes:
+        - /var/run/docker.sock:/var/run/docker.sock
+        - ./traefik.toml:/traefik.toml
+        - ./acme.json:/acme.json
+    net: bridge
+    #restart: always
